@@ -1,0 +1,33 @@
+---
+- name: RESET + Create leech
+  hosts: linux_vms
+  remote_user: root
+  become: yes
+  gather_facts: false  # 캐시 무시
+  tasks:
+    - name: 0. Clean previous leech
+      user:
+        name: leech
+        state: absent
+        remove: yes
+      ignore_errors: yes
+    
+    - name: 1. Create fresh leech
+      user:
+        name: leech
+        shell: /bin/bash
+        groups: wheel
+        append: yes
+        create_home: yes
+      register: create_result
+    
+    - name: 2. Verify
+      shell: id leech
+      register: verify
+    
+    - name: 3. SUCCESS
+      debug:
+        msg: |
+          ✅ CREATED: {{ create_result.changed }}
+          📋 ID: {{ verify.stdout }}
+

@@ -33,3 +33,13 @@
     owner: leech
     group: leech
     mode: '0700'
+
+- name: FINAL SUCCESS
+  debug:
+    msg: |
+      🎉 leech 배포 완료!
+      📍 호스트: {{ inventory_hostname }}
+      👤 UID: {{ ansible_facts.user_uid_leech | default('unknown') }}
+      🔑 SSH: ssh leech@{{ ansible_host }}
+      ⚡ sudo: sudo -u root whoami
+  when: user_create is changed
