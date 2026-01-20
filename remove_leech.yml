@@ -1,0 +1,15 @@
+- name: ROLLBACK leech user
+  hosts: linux_vms
+  become: yes
+  tasks:
+    - name: Remove leech user
+      user:
+        name: leech
+        state: absent
+        remove: yes
+      
+    - name: Remove sudoers
+      file:
+        path: /etc/sudoers.d/leech
+        state: absent
+  #ansible-playbook remove_leech.yml --tags rollback -l vm1

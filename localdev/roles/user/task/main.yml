@@ -1,0 +1,35 @@
+- name: Create leech user
+  user:
+    name: leech
+    comment: "Leech Service User"
+    shell: /bin/bash
+    home: /home/leech
+    create_home: yes
+    groups: wheel  # sudo 그룹 (RedHat/Oracle Linux)
+    append: yes
+    state: present
+
+- name: Generate SSH key for leech (if not exists)
+  authorized_key:
+    user: leech
+    key: "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"  # macOS 개인키
+    state: present
+
+- name: Lock password (sudo만 사용)
+  user:
+    name: leech
+    password: "!"  # 비밀번호 비활성화
+
+- name: Allow leech sudo without password (optional)
+  lineinfile:
+    path: /etc/sudoers.d/leech
+    line: "leech ALL=(ALL) NOPASSWD: ALL"
+    create: yes
+    validate: "visudo -cf %s"
+
+- name: Set SSH directory permissions
+  file:
+    path: /home/leech/.ssh
+    owner: leech
+    group: leech
+    mode: '0700'

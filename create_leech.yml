@@ -1,0 +1,7 @@
+- name: Deploy leech user to all Linux VMs
+  hosts: linux_vms
+  become: yes
+  roles:
+    - user
+
+
