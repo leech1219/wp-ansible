@@ -1,5 +1,4 @@
-- name: Web stack (Apache httpd)
+- name: Web stack (Apache httpd + PHP-FPM)
   hosts: all
   roles:
-    - global_handlers
     - web

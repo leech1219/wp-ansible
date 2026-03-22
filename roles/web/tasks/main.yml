@@ -1,11 +1,7 @@
-- name: Install httpd
-  dnf:
-    name: httpd
-    state: present
-
-- name: Install PHP-FPM and WordPress-oriented PHP extensions
+- name: Install httpd, PHP-FPM, and WordPress-oriented PHP extensions
   dnf:
     name:
+      - httpd
       - php-fpm
       - php-cli
       - php-mysqlnd
@@ -17,7 +13,7 @@
       - php-curl
     state: present
 
-# roles/web/files/conf.d/*.conf → /etc/httpd/conf.d/ (Apache 가 자동 로드)
+# roles/web/files/conf.d/*.conf → /etc/httpd/conf.d/
 - name: Install Apache conf.d snippets from role
   copy:
     src: "conf.d/{{ item }}"
@@ -31,14 +27,11 @@
     - 50-wordpress-security.conf
   notify: reload httpd
 
-- name: Enable and start php-fpm
+- name: Enable and start php-fpm and httpd
   systemd:
-    name: php-fpm
+    name: "{{ item }}"
     state: started
     enabled: true
-
-- name: Enable and start httpd
-  systemd:
-    name: httpd
-    state: started
-    enabled: true
+  loop:
+    - php-fpm
+    - httpd
