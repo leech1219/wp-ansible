@@ -1,0 +1,5 @@
+# 이 role 은 공용 handler 만 제공합니다. playbook 에서 먼저 넣어 두면 됩니다.
+- name: Register global handlers (no-op)
+  ansible.builtin.assert:
+    that: true
+    quiet: true

@@ -1,0 +1,20 @@
+# httpd + php-fpm (web 스택) — notify 이름은 역할/태스크에서 그대로 쓰면 됨
+- name: reload httpd
+  systemd:
+    name: httpd
+    state: reloaded
+
+- name: restart httpd
+  systemd:
+    name: httpd
+    state: restarted
+
+- name: reload php-fpm
+  systemd:
+    name: php-fpm
+    state: reloaded
+
+- name: restart php-fpm
+  systemd:
+    name: php-fpm
+    state: restarted
